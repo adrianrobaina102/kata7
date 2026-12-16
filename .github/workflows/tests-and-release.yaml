@@ -1,0 +1,55 @@
+name: Tests y release
+
+on:
+  push:
+    branches: ['master']
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Descarga el repositorio y Java 25.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      # Ejecuta los tests unitarios de todos los módulos.
+      - name: Tests
+        run: mvn test
+      # Genera los JAR ejecutables sin repetir los tests.
+      - name: Package
+        run: mvn package -DskipTests
+      # Guarda los JAR generados como artefacto de compilación.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: |
+            *-service/target/*-1.0-SNAPSHOT.jar
+            *-client/target/*-1.0-SNAPSHOT.jar
+          if-no-files-found: error
+
+  release:
+    # Publica la release únicamente al subir un tag nuevo (v*).
+    if: startsWith(github.ref, 'refs/tags/') && github.event.created == true
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # Descarga los JAR empaquetados en el job anterior.
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: dist
+      - name: Publicar release
+        run: gh release create "$VERSION" dist/*-service/target/*.jar dist/*-client/target/*.jar --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ github.ref_name }}
