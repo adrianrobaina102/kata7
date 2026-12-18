@@ -2,8 +2,9 @@ name: Tests y release
 
 on:
   push:
-    branches: ['master']
+    branches: ['master', 'develop', 'iteration-*']
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,6 +33,7 @@ jobs:
           path: |
             *-service/target/*-1.0-SNAPSHOT.jar
             *-client/target/*-1.0-SNAPSHOT.jar
+          retention-days: 7
           if-no-files-found: error
 
   release:
