@@ -104,6 +104,13 @@ git push origin v1.0.0
 
 ---
 
+## Repeticiones de la kata
+
+- **iteration-1 (`develop`):** Configuración del POM multi-módulo sobre la base de `kata5` y pipeline inicial de GitHub Actions (`mvn test`, `mvn package -DskipTests`, subida de artefactos y release en tags `v*`).
+- **iteration-2 (`iteration-2`):** Ejecución del pipeline en ramas de trabajo (`develop`, `iteration-*`), disparo manual con `workflow_dispatch` y retención de artefactos (`retention-days: 7`).
+
+---
+
 ## Evidencias de verificación
 
 Ejecución local de `mvn test package` sobre el proyecto multi-módulo (`7/7` módulos `SUCCESS`):
