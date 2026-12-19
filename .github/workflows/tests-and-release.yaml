@@ -4,6 +4,8 @@ on:
   push:
     branches: ['master', 'develop', 'iteration-*']
     tags: ['v*']
+  pull_request:
+    branches: ['master']
   workflow_dispatch:
 
 permissions:
