@@ -1,8 +1,8 @@
-# Kata 7 — Automatización CI/CD con GitHub Actions
+# Kata 7 — Automatización CI/CD con GitHub Actions (`iteration-3`)
 
 ## Objetivo
 
-Automatizar la compilación, ejecución de tests, empaquetado de artefactos (`.jar`) y publicación de releases mediante **GitHub Actions** (`.github/workflows/tests-and-release.yaml`), sobre la base de los microservicios y el balanceador de carga de `kata5`.
+Validar automáticamente las integraciones hacia `master` mediante `pull_request` en **GitHub Actions** (`.github/workflows/tests-and-release.yaml`) y mantener la generación automática de releases al publicar tags `v*`, sobre la base multi-módulo de `kata5`.
 
 ## Dependencias y versiones
 
@@ -28,15 +28,14 @@ mvn test
 mvn package -DskipTests
 ```
 
-## Pipeline GitHub Actions
+## Variación en `iteration-3`
 
-- **Disparadores:** `push` en `master`, `develop`, `iteration-*` y tags `v*`, `pull_request` hacia `master` y ejecución manual (`workflow_dispatch`).
-- **Job `test`:** Ejecuta `mvn test`, `mvn package -DskipTests` y sube los `.jar` como artefacto `distribution` (`retention-days: 7`).
-- **Job `release`:** Al subir un tag `v*`, descarga `distribution` y publica la release en GitHub con `gh release create`.
+- Añadido disparador `pull_request` hacia `master` en `.github/workflows/tests-and-release.yaml` para validar cambios antes de integrarlos.
+- Mantiene `workflow_dispatch`, retención de artefactos (`retention-days: 7`) y publicación de release en tags `v*`.
 
 ## Verificación
 
 - `fibonacci-service`: 3/3 tests superados.
 - `random-service`: 2/2 tests superados.
 - `prime-numbers-service`: 3/3 tests superados.
-- Total: **8/8 tests superados** y ejecuciones en GitHub Actions (`v1.0.0`, `iteration-2` e `iteration-3`) completadas con éxito, incluyendo la release `v1.0.0`.
+- Total: **8/8 tests superados** y ejecución en GitHub Actions (`workflow_dispatch` en `iteration-3`) completada con éxito.
