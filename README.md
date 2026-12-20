@@ -108,6 +108,7 @@ git push origin v1.0.0
 
 - **iteration-1 (`develop`):** Configuración del POM multi-módulo sobre la base de `kata5` y pipeline inicial de GitHub Actions (`mvn test`, `mvn package -DskipTests`, subida de artefactos y release en tags `v*`).
 - **iteration-2 (`iteration-2`):** Ejecución del pipeline en ramas de trabajo (`develop`, `iteration-*`), disparo manual con `workflow_dispatch` y retención de artefactos (`retention-days: 7`).
+- **iteration-3 (`iteration-3` / `master`):** Validación automática en `pull_request` hacia `master` y versión final evaluable con generación de releases por tag `v*`.
 
 ---
 
